@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PassReveal — Manual QA</title>
+<style>
+  body { font-family: -apple-system, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; }
+  section { margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid #ddd; }
+  h2 { font-size: 15px; }
+  input[type="password"], input[type="text"] { font-size: 14px; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; }
+  .flex-row { display: flex; align-items: center; gap: 8px; }
+  .padded { padding-right: 32px; position: relative; }
+  .fake-icon { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; background: #999; border-radius: 50%; }
+  .rtl-box { direction: rtl; }
+  .tiny { width: 30px; }
+  .dark-panel { background: #111827; color: #f3f4f6; padding: 20px; border-radius: 8px; }
+  .dark-panel input { background: #1f2937; border-color: #374151; color: #f3f4f6; }
+  .theme-toggle-btn { margin-left: 12px; }
+</style>
+</head>
+<body>
+  <h1>PassReveal — Manual QA</h1>
+
+  <section>
+    <h2>1. Plain password input</h2>
+    <input type="password" name="plain-pw" />
+  </section>
+
+  <section>
+    <h2>2. Input in a flex row with sibling label</h2>
+    <div class="flex-row">
+      <label for="flex-pw">Password:</label>
+      <input type="password" id="flex-pw" name="flex-pw" />
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Existing right-side icon (should SKIP)</h2>
+    <div class="padded" style="display:inline-block;">
+      <input type="password" name="padded-pw" style="padding-right: 32px;" />
+      <span class="fake-icon"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. RTL input (icon should render on the left)</h2>
+    <div class="rtl-box">
+      <input type="password" name="rtl-pw" dir="rtl" />
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Fake Google-style native toggle (should SKIP)</h2>
+    <div>
+      <input type="password" name="google-pw" />
+      <button aria-label="Show password" type="button">👁</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Hidden text twin pattern (should SKIP)</h2>
+    <div>
+      <input type="password" name="twin-pw" id="twin-pw" />
+      <input type="text" name="twin-pw" id="twin-pw-text" style="display:none;" />
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Dynamically injected field (SPA simulation, appears after 2s)</h2>
+    <div class="spa-root" id="spa-root"></div>
+    <script>
+      setTimeout(() => {
+        const input = document.createElement('input');
+        input.type = 'password';
+        input.name = 'spa-pw';
+        document.getElementById('spa-root').appendChild(input);
+      }, 2000);
+    </script>
+  </section>
+
+  <section>
+    <h2>8. Tiny input (should SKIP, no room for icon)</h2>
+    <input type="password" name="tiny-pw" class="tiny" />
+  </section>
+
+  <section>
+    <h2>9. Autofill candidate</h2>
+    <p>Use Chrome's saved credentials/autofill against this pair, then verify the icon stays visible over the yellow autofill background.</p>
+    <div>
+      <input type="text" name="username" autocomplete="username" /><br /><br />
+      <input type="password" name="password" autocomplete="current-password" />
+    </div>
+  </section>
+
+  <section>
+    <h2>10. Site-based dark theme (icon should render light/pale, regardless of your OS theme)</h2>
+    <div class="dark-panel">
+      <p>This panel has a dark background baked into the page itself.</p>
+      <label for="dark-panel-pw">Password:</label>
+      <input type="password" id="dark-panel-pw" name="dark-panel-pw" />
+    </div>
+  </section>
+
+  <section>
+    <h2>11. Live theme toggle (page toggles its own dark mode; icon should recolor without a reload)</h2>
+    <button type="button" id="toggle-page-theme">Toggle page dark mode</button>
+    <div id="live-theme-box" style="margin-top: 12px; padding: 16px; border-radius: 8px; background: #ffffff; color: #111827; transition: background 150ms ease, color 150ms ease;">
+      <label for="live-theme-pw">Password:</label>
+      <input type="password" id="live-theme-pw" name="live-theme-pw" />
+    </div>
+    <script>
+      document.getElementById('toggle-page-theme').addEventListener('click', () => {
+        const box = document.getElementById('live-theme-box');
+        const isDark = box.dataset.theme === 'dark';
+        box.dataset.theme = isDark ? 'light' : 'dark';
+        box.style.background = isDark ? '#ffffff' : '#111827';
+        box.style.color = isDark ? '#111827' : '#f3f4f6';
+      });
+    </script>
+    <p>Use the PassReveal popup's "Icon theme on this site" control to confirm the Auto/Light/Dark override also works here.</p>
+  </section>
+</body>
+</html>

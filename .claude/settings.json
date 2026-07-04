@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"import cairosvg\")",
+      "Bash(python3 -m json.tool manifest.json)",
+      "Bash(node --check content/content.js)",
+      "Bash(node --check shared/constants.js)",
+      "Bash(node --check popup/popup.js)"
+    ]
+  }
+}

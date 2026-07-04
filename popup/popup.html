@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PassReveal</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="pr-header">
+    <svg class="pr-logo" viewBox="0 0 128 128" aria-hidden="true">
+      <circle cx="64" cy="64" r="64" fill="#1E1B4B" />
+      <path d="M64 40c-22 0-40 15-48 24 8 9 26 24 48 24s40-15 48-24c-8-9-26-24-48-24z" fill="none" stroke="#FFFFFF" stroke-width="6" />
+      <circle cx="64" cy="64" r="14" fill="#FFFFFF" />
+    </svg>
+    <h1>PassReveal</h1>
+  </header>
+
+  <main class="pr-main">
+    <label class="pr-row pr-switch-row" for="global-toggle">
+      <span class="pr-switch-label">Enable PassReveal</span>
+      <span class="pr-switch">
+        <input type="checkbox" id="global-toggle" />
+        <span class="pr-track"><span class="pr-thumb"></span></span>
+      </span>
+    </label>
+
+    <div class="pr-row pr-site-row">
+      <span class="pr-site-hostname" id="site-hostname">—</span>
+      <button class="pr-site-button" id="site-toggle-btn" type="button">Disable here</button>
+    </div>
+
+    <fieldset class="pr-row pr-theme-row" id="theme-segmented">
+      <legend class="pr-theme-label">Icon theme on this site</legend>
+      <div class="pr-segmented">
+        <button type="button" class="pr-seg-btn" data-theme="auto">Auto</button>
+        <button type="button" class="pr-seg-btn" data-theme="light">Light</button>
+        <button type="button" class="pr-seg-btn" data-theme="dark">Dark</button>
+      </div>
+      <p class="pr-theme-hint">PassReveal matches the icon to this site's own light/dark theme. If it ever guesses wrong, override it here.</p>
+    </fieldset>
+  </main>
+
+  <footer class="pr-footer">
+    🔒 100% local. No network requests. No analytics. Nothing ever leaves your device.
+  </footer>
+
+  <script src="../shared/constants.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
